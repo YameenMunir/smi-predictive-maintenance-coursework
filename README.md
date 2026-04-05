@@ -36,15 +36,15 @@ The literature search focused on: *"Ensemble and hybrid ML methods for supervise
 
 | File | Description |
 |------|-------------|
-| `CSI_6_ARI CW1.docx` | Final technical feasibility report (source document) |
-| `ARI 2526 CW1 Specification.pdf` | Official coursework specification from LSBU |
-| `End-to-End SMI Predictive Maintenance System Architecture.drawio` | System architecture diagram (draw.io) |
-| `s10462-024-11021-9.pdf` | Reviewed paper 1 (SpringerLink) |
-| `s10489-024-06206-2.pdf` | Reviewed paper 2 (SpringerLink) |
-| `s10791-025-09823-8.pdf` | Reviewed paper 3 (SpringerLink) |
-| `s11831-022-09727-6.pdf` | Reviewed paper 4 (SpringerLink) |
-| `s13202-025-02070-z.pdf` | Reviewed paper 5 (SpringerLink) |
-| `s42452-025-06827-3.pdf` | Reviewed paper 6 (SpringerLink) |
+| `docs/CSI_6_ARI CW1.docx` | Final technical feasibility report (source document) |
+| `docs/ARI 2526 CW1 Specification.pdf` | Official coursework specification from LSBU |
+| `architecture/End-to-End SMI Predictive Maintenance System Architecture.drawio` | System architecture diagram (draw.io) |
+| `literature/s10462-024-11021-9.pdf` | Reviewed paper 1 (SpringerLink) |
+| `literature/s10489-024-06206-2.pdf` | Reviewed paper 2 (SpringerLink) |
+| `literature/s10791-025-09823-8.pdf` | Reviewed paper 3 (SpringerLink) |
+| `literature/s11831-022-09727-6.pdf` | Reviewed paper 4 (SpringerLink) |
+| `literature/s13202-025-02070-z.pdf` | Reviewed paper 5 (SpringerLink) |
+| `literature/s42452-025-06827-3.pdf` | Reviewed paper 6 (SpringerLink) |
 
 > All 6 reviewed papers are sourced from SpringerLink, satisfying the database constraint (minimum 4 of 6 required from the assigned database S3).
 
