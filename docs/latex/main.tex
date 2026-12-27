@@ -1,0 +1,33 @@
+% Compile with XeLaTeX or Tectonic. Font: Latin Modern (standard LaTeX).
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{fontspec,microtype,graphicx,booktabs,longtable,array,pdflscape,framed,enumitem,caption,tocloft}
+\usepackage[section]{placeins}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt plus 2pt}\linespread{1.08}
+\setlist{nosep,topsep=4pt}
+\captionsetup{font=small,labelfont=bf}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash\hspace{0pt}}p{#1}}
+\setlength{\cftbeforesecskip}{6pt}\setlength{\cftparskip}{0pt}
+\renewcommand{\cftsecleader}{\cftdotfill{\cftdotsep}}
+\emergencystretch=2em
+\begin{document}
+
+\begin{titlepage}
+\centering
+\vspace*{4cm}
+{\LARGE\bfseries AI-Driven Failure Detection for Safety-Critical Subsystems in Heavy-Duty Vehicles\par}
+\vspace{2cm}
+{\large Student ID: 4214293\par Research Identifier (RI): T1-M4-S3\par}
+\vfill
+{\large Module Code: CSI\_6\_ARI\par Word count: 1972 words\par}
+\end{titlepage}
+
+\pagenumbering{roman}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{body}
+\end{document}

@@ -1,0 +1,272 @@
+\section{Literature Selection and Review Scope}
+This review examines supervised failure detection for predictive maintenance in industrial vehicle systems, which are consistent with Application Type T1 and Methodological Family M4 (ensemble and hybrid machine learning approaches).
+
+\subsection{Inclusion Criteria}
+The Peer-reviewed papers (2022-2025) applying M4 methods (boosting, stacking, hybrid frameworks) to T1 failure detection in automotive/vehicle systems, with empirical evaluation on real or realistic diagnostic data. The systematic reviews providing comprehensive M4 methodological synthesis with aggregated empirical evidence were retained for the contextual framework.
+
+\subsection{Exclusion Criteria}
+\textbf{Studies were excluded if they:}
+
+\begin{itemize}
+\item Lacked any original methodological contribution
+\item Used only single-learner methods
+\item Relied exclusively on deep learning (M2)
+\item Focused on non-vehicle domains
+\item Were purely theoretical
+\item Omitted methodological details necessary for evaluation
+\end{itemize}
+\subsection{Scope of the Review}
+The review is restricted to supervised binary/multi-class failure detection (T1) using ensemble/hybrid approaches (M4). Explicitly excluding anomaly detection (T2), fault isolation (T3), RUL estimation (T4), and non-M4 methods - unless they form part of hybrid architectures.
+
+\subsection{Selection process}
+The SpringerLink keyword searches (“ensemble failure detection vehicle”, “boosting predictive maintenance”, “hybrid ML fault classification”) identified 47 papers. Title and abstract screening against T1 (supervised failure detection), M4 (ensemble/hybrid methods), and relevance to vehicle or industrial diagnostics reduced this to 14 studies. Following full-text screening for methodological alignment and safety-critical applicability, 6 papers were selected, including two systematic reviews (Saini, Dhami and Vanraj, 2022; Schwarz et al., 2024), which were additionally included for their comparative insight into M4 methods.
+
+\subsection{S3 compliance}
+The four papers (Schwarz et al., 2024; Mahale, Kolhar and More, 2025a; Mahale, Kolhar and More, 2025b; Liao et al., 2025) were sourced from SpringerLink to satisfy the S3 database requirement; the other two papers were also from SpringerLink; thus, all six papers met the source criteria.
+
+\section{Comparative Analysis of Technical Approaches}
+\subsection{Data Characteristics and Pre-processing}
+Across the reviewed studies, predictive maintenance datasets in vehicle systems exhibit persistent data quality challenges that distinguish them from idealised benchmark datasets. Normal operating conditions dominate the diagnostic data, while failure events are rare, resulting in severe class imbalance. In such cases, rare failure cases can inflate accuracy without meaningful fault detection (Mahale, Kolhar and More, 2025b; Schwarz et al., 2024). Although such failures are infrequent by design, their rarity complicates supervised failure detection, particularly in safety-critical contexts where missed detections carry high operational and safety costs - false negatives representing asymmetric safety-critical risk.
+
+In addition to class imbalance challenges, the vehicle diagnostic datasets frequently contain missing and incomplete sensor observations, arising from inconsistent logging practices, variable sensor availability, and heterogeneous operational conditions. While multiple studies report that on-board diagnostic (OBD) and industrial diagnostic datasets consistently contain missing or incomplete sensor values (Mahale, Kolhar and More, 2025b), as demonstrated in the OBD datasets. If left untreated, it can lead to biased model training and produce misleading performance estimates and insights. Similarly, (Schwarz et al., 2024) emphasises that predictive maintenance datasets are often dominated by nominal behaviour, meaning they contain limited and imperfect representations of the faulty states.
+
+Although the studies broadly agree on the need for explicit data validation and pre-processing pipelines, they differ in how far these steps are relied upon as a solution, with several authors noting that pre-processing alone is insufficient before model development, as random data splits may introduce temporal leakage in time-dependent data. The common strategies include tailored missing-value imputation methods, such as linear interpolation for analysing time series signals and statistical/neighbour-based imputation for smoothly varying parameters, alongside rule-based filtering that removes implausible sensor readings (Mahale, Kolhar, and More, 2025b). However, although these pre-processing steps improve data consistency, the literature indicates that they are insufficient on their own to address the challenges that lead to overlapping failure patterns, thus motivating the use of imbalance-aware ensemble hybrid learning approaches in subsequent modelling stages.
+
+\clearpage
+For the SMI fleet scenario, preprocessing must prioritise decision reliability rather than purely statistical cleanliness. Diagnostic snapshots collected from operational vehicles monitoring braking and suspension stability will inevitably contain noise and gaps; thus, preprocessing should aim to stabilise the downstream failure detection and minimise false negatives rather than maximising nominal accuracy.
+
+\subsection{Ensemble and Hybrid Modelling Strategies}
+The studies reviewed consistently justify the adoption of ensemble and hybrid machine learning models due to their improved robustness and representational capacity compared to other single learners. Compared with single-leaner models, boosting-based approaches (e.g., gradient-boosted decision trees) effectively capture the non-linear relationships in multivariate vehicle sensor data while maintaining a practical inference latency (Mahale, Kolhar and More, 2025a). By iteratively focusing on the misclassified samples, these models demonstrate enhanced sensitivity to minority failure classes, mitigating the adverse effects of the class imbalance issue and enabling more reliable failure detection in safety-critical applications, provided the predicted probabilities are properly calibrated. M4 ensembles require a GPU-accelerated training; a primary failure mode is overfitting spurious correlations, causing ‘alter fatigue’ if poorly regularised. For SMI, this is especially relevant as improved sensitivity to rare braking or suspension faults supports proactive maintenance and reduces the risk of roadside incidents occurring.
+
+In comparison, stacking-based ensemble architectures report combining heterogeneous base learners to improve robustness under noisy and imbalanced industrial diagnostic settings (Liao et al., 2025; Khalili, Ahmadi and Moraveji, 2025). These approaches typically achieve strong classification performance but often rely on more complex model structures and controlled validation settings, which may limit fleet-scale deployment, as added model layers increase complexity and overfitting risk. In contrast to boosting, stacking architectures may introduce additional deployment complexity compared to boosting frameworks.
+
+Hybrid frameworks integrate ensemble classifiers within feature engineering or multi-stage diagnostic pipelines, enabling more effective use of domain-specific health indicators. (Saini, Dhami and Vanraj, 2022) demonstrates that such ensemble—based fault detection systems can improve early fault identification within complex mechanical systems, especially those systems that operate under noisy conditions. However, increased architectural complexity introduces trade-offs in interpretability, computational cost, and maintenance effort, which may reduce engineer trust without any clear feature explanations.
+
+For SMI’s safety-critical braking and suspension subsystem, these comparisons emphasised the need to balance detection performance, interpretability, and deployability. Ensemble approaches that produce probabilistic risk outputs with controlled complexity are more suitable than highly complex hybrid architectures without clear operational safeguards.
+
+\clearpage
+\subsection{Evaluation Metrics and Decision-Consistent Assessment}
+Standard accuracy metrics are widely recognised as misleading in the presence of severe class imbalance. The reviewed literature places greater emphasis on recall, precision, F1-score, and receiver operating characteristic (ROC-AUC) or precision-recall (PR-AUC) metrics when evaluating failure detection performance (Mahale, Kolhar and More, 2025b). High recall is particularly prioritised, since false negatives in safety-critical systems may result in undetected failures with significant operational and safety consequences.
+
+Despite the agreement on these appropriate metrics, validation practices vary considerably. Some studies adopt temporally separated train-test splits to reflect deployment conditions better, while others rely on random cross-validation, which increases the risk of information leakage in time-dependent datasets. This inconsistency may limit the comparability of the reported results and weaken the claims of real-world readiness.
+
+\clearpage
+For the SMI scenario, where diagnostic snapshots are collected from these vehicles in operation, decision-consistent validation strategies are essential. Evaluation must reflect the temporal deployment conditions and prioritise metrics that are aligned with safety-critical decision making rather than headline accuracy.
+
+\subsection{Decision-Support Considerations}
+Only a limited subset of the reviewed studies considers how the model’s output can be integrated into decision-support processes. Where addressed, ensemble outputs are commonly framed as a form of probabilistic risk scores or ranked alerts to support maintenance prioritisation (Saini, Dhami and Vanraj, 2022). In this context, performance metrics such as high recall for the failure class are particularly important, since they support proactive maintenance intervention by reducing the risk of any undetected safety-critical faults.
+
+On the other hand, limited attention is given to uncertainty communication, explanatory mechanisms, or post-deployment monitoring, despite their importance for trust, accountability, and long-term system reliability in safety-critical contexts. This limitation highlights the need for decision-support frameworks that translate model outputs into actionable maintenance insights/recommendations whilst incorporating uncertainty awareness, explainability, and performance monitoring to ensure safe and accountable deployment in these types of operational fleet environments.
+
+For SMI, this gap indicates that effective decision-support must extend beyond accurate failure detection to include uncertainty awareness, explainable outputs, and continuous monitoring mechanisms. Such considerations are necessary to ensure safe, accountable, and operationally viable deployment for braking and suspension subsystem monitoring.
+
+\clearpage
+\begin{landscape}
+\section{Summary Table of Reviewed Works}
+{\footnotesize\setlength{\tabcolsep}{3pt}
+\begin{longtable}{@{}L{\dimexpr 0.0782\linewidth-2\tabcolsep\relax}L{\dimexpr 0.1027\linewidth-2\tabcolsep\relax}L{\dimexpr 0.1085\linewidth-2\tabcolsep\relax}L{\dimexpr 0.1117\linewidth-2\tabcolsep\relax}L{\dimexpr 0.0872\linewidth-2\tabcolsep\relax}L{\dimexpr 0.0904\linewidth-2\tabcolsep\relax}L{\dimexpr 0.1000\linewidth-2\tabcolsep\relax}L{\dimexpr 0.0909\linewidth-2\tabcolsep\relax}L{\dimexpr 0.1227\linewidth-2\tabcolsep\relax}L{\dimexpr 0.1077\linewidth-2\tabcolsep\relax}@{}}
+\caption{Summary table of reviewed works}\\
+\toprule
+\textbf{Reference} &
+\textbf{Source} &
+\textbf{Application/Dataset} &
+\textbf{Pre-processing \& Data Issues} &
+\textbf{Model(s) (M4 Focus)} &
+\textbf{Evaluation Metrics} &
+\textbf{Validation Strategy} &
+\textbf{Decision-Support Aspect} &
+\textbf{Key Contribution} &
+\textbf{Key Limitations} \\ \midrule\endhead
+(Schwarz et al., 2024) &
+SpringerLink &
+Automotive \& industrial predictive maintenance (hydrogen combustion engines); review of multiple PM datasets &
+Extreme class imbalance, data scarcity, and privacy constraints; surveys data augmentation using generative models &
+Generative \& hybrid ML (review of ensemble-compatible augmentation) &
+PR-AUC, F1 (reviewed across studies) &
+Literature Survey &
+None &
+Comprehensive review of data augmentation strategies for highly imbalanced PM datasets &
+Focuses on data generation; there is a limited discussion of deployment, decision-support, or online monitoring \\ \addlinespace[5pt]
+(Mahale, Kolhar and More, 2025b) &
+SpringerLink &
+Automotive OBD-based vehicle diagnostics dataset &
+Missing values, class imbalance; SMOTE, cost-sensitive learning, hybrid imbalance handling &
+Boosting-based and balanced ensemble classifiers &
+Precision, Recall, F1, ROC-AUC &
+Cross-Validation &
+None &
+Systematic   empirical comparison of imbalance-handling strategies for vehicle failure detection &
+Scope is limited to engine parameters; no deployment or decision-support integration \\ \addlinespace[5pt]
+(Mahale, Kolhar and More, 2025a) &
+SpringerLink &
+Vehicle diagnostics (OBD + maintenance records + manuals) &
+Synthetic data generation (CTGAN); integration of structured and unstructured data &
+Hybrid ML + generative AI (ensemble + RAG pipeline) &
+Correlation report quality metrics &
+Experimental evaluation &
+Diagnostic report generation &
+Integrates predictive ML with explainable, knowledge-augmented reporting &
+Factual consistency of LLM outputs remains limited \\ \addlinespace[5pt]
+(Liao et al., 2025) &
+SpringerLink &
+Industrial machine fault diagnosis datasets &
+SMOTE resampling; hyperparameter optimisation &
+Stacking ensemble (tree models + SVM with LR meta-learner) &
+Accuracy, Recall, F1 &
+Experimental cross-validation &
+None &
+Demonstrates the robustness of stacking ensembles on imbalanced fault data &
+High model complexity leading to reduced interpretability \\ \addlinespace[5pt]
+(Khalili, Ahmadi and Moraveji, 2025) &
+SpringerLink &
+Electrical Submersible Pumps using real-world SCADA time-series data &
+Outlier removal (Isolation Forest), PCA, trend-based temporal labelling &
+CatBoost and ExtraTrees ensembles &
+Accuracy, Recall, F1 &
+Cross-validation &
+Operational state classification &
+Shows a strong ensemble robustness on noisy, imbalanced, time-dependent field data &
+Domain-specific to ESP systems; limited to generalisation discussion \\ \addlinespace[5pt]
+(Saini, Dhami and Vanraj, 2022) &
+SpringerLink &
+Rotating machinery fault monitoring (systematic review) &
+Noise, signal distortion, and feature extraction challenges &
+Classical ML and ensemble methods (review) &
+Recall, Accuracy (reviewed) &
+Literature Survey &
+Maintenance scheduling framework (reviewed) &
+End-to-end view of predictive maintenance pipeline &
+Review-focused: lacks deployment-level evaluation or monitoring considerations \\ \addlinespace[5pt]
+\bottomrule
+\end{longtable}}
+\end{landscape}
+\clearpage
+\section{Gap analysis and feasibility requirements}
+The reviewed literature reveals several limitations that are relevant to the SMI’s safety-critical braking and suspension subsystem.
+
+\textbf{Gap 1: Imbalance Treated as a Statistical Issue rather than a Safety Risk:}
+
+Most studies treat imbalance as a statistical issue, using SMOTE, cost-sensitive learning, and ensemble methods (Mahale, Kolhar and More, 2025b). Similarly, (Liao et al., 2025) applies SMOTE within a stacking framework. (Khalili, Ahmadi and Moraveji, 2025), Demonstrate boosting robustness under imbalanced industrial data. However, these studies primarily optimise accuracy, F1-Score, or ROC AUC, and none explicitly treat false negatives as safety-critical risk events. In SMI’s context, missed braking failures carry disproportionate operational consequences.
+
+\textbf{Requirement 1}: The system must prioritise failure-class recall, incorporate class-weighted boosting, and calibrate decision thresholds based on operational risk tolerance.
+
+\textbf{Gap 2: Limited Consideration of Temporal Deployment Effects:}
+
+Despite (Khalili, Ahmadi and Moraveji, 2025) including time-aware features and (Saini, Dhami and Vanraj, 2022) outlining their full predictive pipeline, most reviewed sources evaluate models on static splits without any explicit treatment of long-term fleet deployment drift. The evolving operational conditions may degrade model performance over time.
+
+\textbf{Requirement 2:} The architecture must enforce temporally consistent validation, support periodic retraining, and monitor feature distribution shifts.
+
+\textbf{Gap 3: Weak Integration with Decision-Support Workflows:}
+
+(Mahale, Kolhar and More, 2025a) extend the predictive modelling towards diagnostic reporting; yet, most ensemble-based failure detection studies, including (Schwarz et al., 2024), focus primarily on classification performance rather than actionable fleet integration.
+
+\textbf{Requirement 3:} The system must output calibrated probabilities, provide explanations of feature importance, and integrate predictions into maintenance prioritisation dashboards for engineers to understand and follow.
+
+\textbf{Gap 4: Limited Operational Deployment Design:}
+
+Most reviewed studies focus on model performance and provide limited detail on end-to-end deployment architecture or fleet integration.
+
+\textbf{Requirement 4: }The system must implement a clear edge-to-cloud pipeline with real-time inference and risk-based prioritisation to enable actionable maintenance decisions.
+
+Collectively, these requirements convert the comparative findings of the reviewed ensemble-based studies into a coherent, deployment-aware specification for risk-calibrated supervised failure detection, ensuring that imbalance mitigation, temporal robustness, and decision-support integration are explicitly aligned with the SMI’s safety-critical fleet operations.
+
+\begin{landscape}
+\section{System architecture specification for SMI}
+{\centering
+\includegraphics[width=\linewidth,height=.75\textheight,keepaspectratio]{architecture.png}
+\captionof{figure}{End-to-End Predictive Maintenance System Architecture Diagram}
+\par}
+\end{landscape}
+The proposed architecture (Figure 1) provides an AI-driven decision-support capability for detecting failures in SMI’s auxiliary braking and suspension stability subsystem through a distributed edge-to-cloud predictive maintenance pipeline.
+
+\textbf{End-to-End Data Flow:}
+
+Vehicle-mounted sensors capture real-time diagnostic data (pressure, wheel speed, suspension/stability metrics, and ECU readings), which are transmitted to the backend platform. The ingestion layer validates and stores telemetry in a time-series database with the maintenance history. Data validation applies missing value handling, outlier filtering, and crucially, time-aware/chronological splitting to prevent any data leakage – a gap identified across reviewed studies where temporal integrity was often inadequately addressed.
+
+\textbf{ML Pipeline:}
+
+\clearpage
+The Offline model development trains imbalance-aware ensemble classifiers (e.g., GBDT, XGBoost, stacking) using hyperparameter tuning and cost-sensitive evaluation that reflects asymmetric failure risks. The inference layer generates calibrated failure probability scores, improving uncertainty handling in highly imbalanced operational settings (<2\% failures).
+
+\textbf{AI Maintenance Agent Role:}
+
+The Agent maps the health states (Nominal, Incipient, Critical) to actions like ‘Emergency Inspection’ (Requirements 3-4), with the transitions driven by confirmed sensor feedback. It bridges the predictive modelling and operational decision making by providing uncertainty aware recommendations.
+
+\textbf{Continuous Improvement:}
+
+A feedback loop captures confirmed outcomes and performance metrics to support drift detection and periodic retraining, ensuring robustness as operating conditions and failure patterns evolve.
+
+Each component implements Requirements 1-4, ensuring alignment with the literature and deployment constraints.
+
+\clearpage
+\clearpage
+\section*{References}
+\addcontentsline{toc}{section}{References}
+\begin{enumerate}
+\item Khalili, Y., Ahmadi, M. and Moraveji, M.K. (2025). Time-aware predictive maintenance of electrical submersible pumps using catboost ensemble learning and trend-based labeling. \textit{Journal of Petroleum Exploration and Production Technology}, 15(9). doi:\url{https://doi.org/10.1007/s13202-025-02070-z}.
+\item Liao, Y., Li, M., Sun, Q. and Li, P. (2025). Advanced stacking models for machine fault diagnosis with ensemble trees and SVM. \textit{Applied Intelligence}, 55(4). doi:\url{https://doi.org/10.1007/s10489-024-06206-2}.
+\item Mahale, Y., Kolhar, S. and More, A.S. (2025a). Automated vehicle fault diagnosis and report generation using hybrid machine learning with multi-step RAG approach. \textit{Discover Computing}, 28(1). doi:\url{https://doi.org/10.1007/s10791-025-09823-8}.
+\item Mahale, Y., Kolhar, S. and More, A.S. (2025b). Enhancing predictive maintenance in automotive industry: addressing class imbalance using advanced machine learning techniques. \textit{Discover Applied Sciences}, 7(4). doi:\url{https://doi.org/10.1007/s42452-025-06827-3}.
+\item Saini, K., Dhami, S.S. and Vanraj (2022). Predictive Monitoring of Incipient Faults in Rotating Machinery: A Systematic Review from Data Acquisition to Artificial Intelligence. \textit{Archives of Computational Methods in Engineering}, 29(6), pp.4005–4026. doi:\url{https://doi.org/10.1007/s11831-022-09727-6}.
+\item Schwarz, A., Rahal, J.R., Sahelices, B., Barroso-García, V., Weis, R. and Duque Antón, S. (2024). Data augmentation in predictive maintenance applicable to hydrogen combustion engines: a review. \textit{Artificial Intelligence Review}, 58(1). doi:\url{https://doi.org/10.1007/s10462-024-11021-9}.
+\end{enumerate}
+\clearpage
+\clearpage
+\section*{Originality and Use of Generative Artificial Intelligence Statement}
+\addcontentsline{toc}{section}{Originality and Use of Generative Artificial Intelligence Statement}
+\subsection*{Declaration of Generative AI Use}
+\addcontentsline{toc}{subsection}{Declaration of Generative AI Use}
+(delete one of the below as appropriate)\textbf{:}
+
+I \textbf{DID} use Generative AI in the development, writing, or editing of this assignment.
+
+If you DID use Generative AI, please give detailed responses in the Use of Generative AI section.
+
+If you DID NOT use generative AI, read the submission statement and submit this document with your assignment.
+
+\clearpage
+\subsection*{Use of Generative AI}
+\addcontentsline{toc}{subsection}{Use of Generative AI}
+\textbf{Generative AI Tools} - Specify the tools (e.g. ChatGPT, Copilot) and the purposes for using Generative AI. Clearly explain how the AI assisted in the development, writing, or editing processes.
+
+\textbf{Your response:}\par\nopagebreak
+\begin{framed}
+I used ChatGPT to help with grammar checking, sentence clarity, and minor language refinement. The tools were used to help improve the readability and correct spelling or grammatical errors in sections that I had already written by myself. The LLM generated no original arguments, analysis, data, or academic content. I independently developed all the core ideas, research, structure, and critical analysis.
+
+\end{framed}
+\textbf{Extent of Generative AI Use} - Outline the sections or parts of the assignment that were developed, written, or edited with the assistance of Generative AI technology.
+
+\textbf{Your response:}\par\nopagebreak
+\begin{framed}
+Generative AI was only used during the editing stage of the assignment. Specifically, it was used to review paragraphs for grammatical accuracy, improve clarity of expression, refine sentence structure, and suggest minor wording improvements. It was not used to generate the literature review content, research findings, analysis, data interpretation, conclusions, or references. All the academic arguments, critical analysis, evaluations, and comparisons included in this report were entirely written by me (my own work).
+
+\end{framed}
+\textbf{Examples of Generative AI Use - }Provide two or three examples of AI prompts you used.
+
+\textbf{Your response:}\par\nopagebreak
+\begin{framed}
+1 ) “Can you check this paragraph for grammar and clarity without changing the meaning?”
+
+2 ) “Please improve the sentence structure while keeping the academic tone”
+
+\end{framed}
+\textbf{Reflection on Generative AI Use} - Reflect on how Generative AI technology contributed to the assignment, including its limitations and advantages in the context of the coursework.
+
+\clearpage
+\textbf{Your response:}\par\nopagebreak
+\begin{framed}
+The use of Generative AI helped me improve the clarity and readability of my work, particularly in refining the sentence structure and correcting any grammatical errors. It was beneficial in ensuring that the assignment maintained a professional academic tone.
+
+However, AI tools have limitations, as they don’t fully understand the context of the coursework, marking criteria, or academic expectations of the module. Therefore, I critically reviewed all the suggestions before incorporating them and ensured that all the ideas, analysis, and conclusions remained my own.
+
+The AI functioned as a proofreading and language-support tool rather than a content generator.
+
+\end{framed}
+\subsection*{Submission Statement}
+\addcontentsline{toc}{subsection}{Submission Statement}
+\begin{itemize}
+\item By including this statement in my coursework submission, I attest that the information provided in this statement is accurate and complete to the best of my knowledge.
+\item I understand that to use the work and ideas of others, including AI-generated output, without complete acknowledgement, is considered academic misconduct by LSBU.
+\item I confirm that this submission is all my own, original work and that all sources, summaries, paraphrases and quotes are fully referenced, as required by the LSBU Academic Regulations.
+\item I understand that providing false information is a violation of the LSBU Academic Regulations and may result in academic and disciplinary consequences.
+\end{itemize}
