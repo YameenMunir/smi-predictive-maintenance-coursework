@@ -1,7 +1,7 @@
 % Compile with XeLaTeX or Tectonic. Font: Latin Modern (standard LaTeX).
 \documentclass[11pt,a4paper]{article}
 \usepackage[margin=2.5cm]{geometry}
-\usepackage{fontspec,microtype,graphicx,booktabs,longtable,array,pdflscape,framed,enumitem,caption,tocloft}
+\usepackage{fontspec,microtype,graphicx,booktabs,longtable,array,pdflscape,framed,tikz,enumitem,caption,tocloft}
 \usepackage[section]{placeins}
 \usepackage{xurl}
 \usepackage[hidelinks]{hyperref}
@@ -16,13 +16,14 @@
 \begin{document}
 
 \begin{titlepage}
-\centering
-\vspace*{4cm}
-{\LARGE\bfseries AI-Driven Failure Detection for Safety-Critical Subsystems in Heavy-Duty Vehicles\par}
-\vspace{2cm}
+\begin{tikzpicture}[remember picture,overlay]
+  \node[inner sep=0pt] at (current page.center) {\includegraphics[width=\paperwidth]{cover-lines.pdf}};
+\end{tikzpicture}%
+{\LARGE\bfseries\raggedright AI-Driven Failure Detection for Safety-Critical Subsystems in Heavy-Duty Vehicles\par}
+\vspace{1cm}
 {\large Student ID: 4214293\par Research Identifier (RI): T1-M4-S3\par}
 \vfill
-{\large Module Code: CSI\_6\_ARI\par Word count: 1972 words\par}
+\begin{flushright}\large Module Code: CSI\_6\_ARI\par Word count: 1972 words\end{flushright}
 \end{titlepage}
 
 \pagenumbering{roman}
